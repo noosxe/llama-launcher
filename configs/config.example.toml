@@ -4,6 +4,15 @@ container_port = 8080
 model_dir = "~/models"
 jinja = true
 
+# Optional global llama.cpp defaults
+# temp = 0.8
+# top_p = 0.95
+# top_k = 40
+# presence_penalty = 0.0
+# min_p = 0.05
+# spec_type = "draft"
+# spec_draft_n_max = 16
+
 [[models]]
 name = "tiny-llama"
 model_file = "tiny-llama-1b.q4_k_m.gguf"
@@ -12,6 +21,8 @@ gpu_layers = 32
 context_size = 2048
 threads = 4
 batch_size = 512
+temp = 0.7
+top_p = 0.9
 
 [[models]]
 name = "mistral-7b"
@@ -22,3 +33,5 @@ gpu_layers = 32
 context_size = 4096
 threads = 8
 batch_size = 1024
+presence_penalty = 1.1
+min_p = 0.05
