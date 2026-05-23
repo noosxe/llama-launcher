@@ -127,6 +127,84 @@ func BuildDockerCmd(cfg *config.Config, m *config.Model) (*exec.Cmd, error) {
 		dockerArgs = append(dockerArgs, "-ctv", kvCacheQuantVal)
 	}
 
+	jinja := true
+	if m.Jinja != nil {
+		jinja = *m.Jinja
+	} else if cfg.Jinja != nil {
+		jinja = *cfg.Jinja
+	}
+	if jinja {
+		dockerArgs = append(dockerArgs, "--jinja")
+	}
+
+	var temp *float64
+	if m.Temp != nil {
+		temp = m.Temp
+	} else if cfg.Temp != nil {
+		temp = cfg.Temp
+	}
+	if temp != nil {
+		dockerArgs = append(dockerArgs, "--temp", fmt.Sprintf("%g", *temp))
+	}
+
+	var topP *float64
+	if m.TopP != nil {
+		topP = m.TopP
+	} else if cfg.TopP != nil {
+		topP = cfg.TopP
+	}
+	if topP != nil {
+		dockerArgs = append(dockerArgs, "--top-p", fmt.Sprintf("%g", *topP))
+	}
+
+	var topK *int
+	if m.TopK != nil {
+		topK = m.TopK
+	} else if cfg.TopK != nil {
+		topK = cfg.TopK
+	}
+	if topK != nil {
+		dockerArgs = append(dockerArgs, "--top-k", fmt.Sprintf("%d", *topK))
+	}
+
+	var presencePenalty *float64
+	if m.PresencePenalty != nil {
+		presencePenalty = m.PresencePenalty
+	} else if cfg.PresencePenalty != nil {
+		presencePenalty = cfg.PresencePenalty
+	}
+	if presencePenalty != nil {
+		dockerArgs = append(dockerArgs, "--presence-penalty", fmt.Sprintf("%g", *presencePenalty))
+	}
+
+	var minP *float64
+	if m.MinP != nil {
+		minP = m.MinP
+	} else if cfg.MinP != nil {
+		minP = cfg.MinP
+	}
+	if minP != nil {
+		dockerArgs = append(dockerArgs, "--min-p", fmt.Sprintf("%g", *minP))
+	}
+
+	specType := m.SpecType
+	if specType == "" {
+		specType = cfg.SpecType
+	}
+	if specType != "" {
+		dockerArgs = append(dockerArgs, "--spec-type", specType)
+	}
+
+	var specDraftNMax *int
+	if m.SpecDraftNMax != nil {
+		specDraftNMax = m.SpecDraftNMax
+	} else if cfg.SpecDraftNMax != nil {
+		specDraftNMax = cfg.SpecDraftNMax
+	}
+	if specDraftNMax != nil {
+		dockerArgs = append(dockerArgs, "--spec-draft-n-max", fmt.Sprintf("%d", *specDraftNMax))
+	}
+
 	return exec.Command("docker", dockerArgs...), nil
 }
 

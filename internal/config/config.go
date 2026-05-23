@@ -27,19 +27,33 @@ type Model struct {
 	KVCacheQuantKey string   `mapstructure:"ctk"`
 	KVCacheQuantVal string   `mapstructure:"ctv"`
 	Jinja           *bool    `mapstructure:"jinja"`
+	Temp            *float64 `mapstructure:"temp"`
+	TopP            *float64 `mapstructure:"top_p"`
+	TopK            *int     `mapstructure:"top_k"`
+	PresencePenalty *float64 `mapstructure:"presence_penalty"`
+	MinP            *float64 `mapstructure:"min_p"`
+	SpecType        string   `mapstructure:"spec_type"`
+	SpecDraftNMax   *int     `mapstructure:"spec_draft_n_max"`
 	Annotations     []string `mapstructure:"annotations"`
 }
 
 type Config struct {
-	ContainerImage  string  `mapstructure:"container_image"`
-	Port            int     `mapstructure:"port"`
-	ModelDir        string  `mapstructure:"model_dir"`
-	NPredict        int     `mapstructure:"n_predict"`
-	ChatTemplate    string  `mapstructure:"chat_template"`
-	KVCacheQuantKey string  `mapstructure:"ctk"`
-	KVCacheQuantVal string  `mapstructure:"ctv"`
-	Jinja           *bool   `mapstructure:"jinja"`
-	Models          []Model `mapstructure:"models"`
+	ContainerImage  string   `mapstructure:"container_image"`
+	Port            int      `mapstructure:"port"`
+	ModelDir        string   `mapstructure:"model_dir"`
+	NPredict        int      `mapstructure:"n_predict"`
+	ChatTemplate    string   `mapstructure:"chat_template"`
+	KVCacheQuantKey string   `mapstructure:"ctk"`
+	KVCacheQuantVal string   `mapstructure:"ctv"`
+	Jinja           *bool    `mapstructure:"jinja"`
+	Temp            *float64 `mapstructure:"temp"`
+	TopP            *float64 `mapstructure:"top_p"`
+	TopK            *int     `mapstructure:"top_k"`
+	PresencePenalty *float64 `mapstructure:"presence_penalty"`
+	MinP            *float64 `mapstructure:"min_p"`
+	SpecType        string   `mapstructure:"spec_type"`
+	SpecDraftNMax   *int     `mapstructure:"spec_draft_n_max"`
+	Models          []Model  `mapstructure:"models"`
 }
 
 func Load(path string) (*Config, error) {
